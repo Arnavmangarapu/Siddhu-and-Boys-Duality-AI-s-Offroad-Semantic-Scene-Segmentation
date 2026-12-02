@@ -8,26 +8,18 @@ This repository contains the codebase for offroad segmentation, aiming to detect
 - `Offroad_Segmentation_Training_Dataset/`: *(Ignored in Git)* Make sure to place your training dataset imagery and annotations here locally.
 - `Offroad_Segmentation_testImages/`: *(Ignored in Git)* Make sure to place your verification and test images here locally.
 
-## Getting Started
-It's recommended to run this project inside a Python virtual environment.
+## Training and evaluation
 
-1. **Clone the repository:**
-   ```bash
-   git clone <your-repository-url>
-   cd ignite2k26
-   ```
+The training script uses DINOv2 features and a segmentation head. Each training and validation split needs matching images and masks in `Color_Images/` and `Segmentation/`. Place the splits under `Offroad_Segmentation_Training_Dataset/train/` and `Offroad_Segmentation_Training_Dataset/val/`.
 
-2. **Add Datasets:**
-   Since the dataset folders are quite large, they are excluded from Git. Please manually copy your datasets respectively into `Offroad_Segmentation_Training_Dataset/` and `Offroad_Segmentation_testImages/`.
+From the repository root, with Python and a compatible PyTorch installation:
 
-3. **Install Dependencies:**
-   *(Add instructions here to install requirements once you have a `requirements.txt` ready)*
-   ```bash
-   # pip install -r requirements.txt
-   ```
+```bash
+python -m pip install torch torchvision numpy matplotlib pillow opencv-python tqdm
+python Offroad_Segmentation_Scripts/train_segmentation.py
+python Offroad_Segmentation_Scripts/test_segmentation.py --model_path Offroad_Segmentation_Scripts/segmentation_head_best.pth --data_dir Offroad_Segmentation_Training_Dataset/val
+```
 
-4. **Run the Code:**
-   *(Provide an example command to run your main script here)*
-   ```bash
-   # python Offroad_Segmentation_Scripts/main.py
-   ```
+Training downloads the DINOv2 backbone through PyTorch Hub. Evaluation requires the trained head and labeled data.
+
+![Example segmentation comparison](Offroad_Segmentation_Scripts/predictions/comparisons/sample_0_comparison.png)
